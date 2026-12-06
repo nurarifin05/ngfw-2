@@ -4,7 +4,7 @@ set -Eeuo pipefail
 umask 022
 trap 'echo "[ERROR] Installation stopped at line $LINENO" >&2' ERR
 IP=127.0.0.1 # Local validation only; server IP may change
-DOMAIN=mineral.co.id
+DOMAIN=labmineral.co.id
 BASE=/opt/ngfw-mineral
 . /etc/os-release
 [[ "$ID" == ubuntu && ( "$VERSION_ID" == 24.04 || "$VERSION_ID" == 26.04 ) ]] || { echo 'Ubuntu 24.04 or 26.04 required'; exit 1; }
@@ -69,7 +69,7 @@ cat > nginx.conf <<'NGINX'
 server {
     listen 80;
     listen 443 ssl;
-    server_name mineral.co.id;
+    server_name labmineral.co.id;
     ssl_certificate /opt/ngfw-mineral/tls/cert.pem;
     ssl_certificate_key /opt/ngfw-mineral/tls/key.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
